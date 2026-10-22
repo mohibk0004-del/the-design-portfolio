@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Radio } from 'lucide-react'
 import { siGithub, siGmail, siInstagram, siSpotify } from 'simple-icons'
 import { AppTile, ArrowLink, MohibMark, Reveal } from './ui'
@@ -67,6 +68,77 @@ export function Achievements() {
 // Clip path of the folder tab, taken from the reference so the curve matches exactly.
 const TAB = 'path("M0 80 L0 32 Q0 2 30 2 L198 2 Q226 2 240 20 C254 36 264 40 300 40 L320 40 L320 80 Z")'
 
+// A project's screenshots in a macOS window. Several images crossfade on a timer
+// (paused on hover, off-screen, or with reduced motion); the dots switch by hand.
+function ProjectShot({ project, onOpen }) {
+  const { images } = project
+  const reduce = useReducedMotion()
+  const ref = useRef(null)
+  const [index, setIndex] = useState(0)
+  const [hovered, setHovered] = useState(false)
+  const [visible, setVisible] = useState(false)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.4 })
+    observer.observe(ref.current)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (reduce || hovered || !visible || images.length < 2) return
+    const timer = setInterval(() => setIndex((i) => (i + 1) % images.length), 3500)
+    return () => clearInterval(timer)
+  }, [reduce, hovered, visible, images.length])
+
+  const image = images[index]
+  return (
+    <div
+      ref={ref}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      className="overflow-hidden rounded-xl border border-black/15 bg-white shadow-[0_18px_44px_rgba(0,0,0,0.16)] transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_26px_56px_rgba(0,0,0,0.22)]"
+    >
+      <div className="relative flex items-center gap-1.5 border-b border-black/10 bg-titlebar px-3.5 py-2">
+        <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+        <span className="pointer-events-none absolute left-1/2 max-w-[60%] -translate-x-1/2 truncate text-[11px] font-medium text-black/55">{project.window || project.folder}</span>
+        {images.length > 1 && (
+          <span className="ml-auto flex items-center gap-1">
+            {images.map((item, i) => (
+              <button
+                key={item.src}
+                type="button"
+                aria-label={`Show screenshot ${i + 1} of ${images.length}`}
+                aria-pressed={i === index}
+                onClick={() => setIndex(i)}
+                className="flex h-4 w-3 items-center justify-center"
+              >
+                <span className={`block h-1.5 rounded-full transition-all duration-300 ${i === index ? 'w-3 bg-black/55' : 'w-1.5 bg-black/20 hover:bg-black/40'}`} />
+              </button>
+            ))}
+          </span>
+        )}
+      </div>
+      <button type="button" onClick={onOpen} aria-label={`Open the ${project.folder} folder`} className="relative block aspect-[16/10] w-full cursor-pointer overflow-hidden bg-media">
+        <AnimatePresence initial={false}>
+          <motion.img
+            key={image.src}
+            src={image.src}
+            alt={image.alt}
+            draggable="false"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.6, ease: 'easeInOut' }}
+            className="absolute inset-0 h-full w-full object-cover object-top"
+          />
+        </AnimatePresence>
+      </button>
+    </div>
+  )
+}
+
 export function ProjectStack({ onOpenProject }) {
   return (
     <div id="pillar-stack" className="relative bg-desk">
@@ -78,31 +150,29 @@ export function ProjectStack({ onOpenProject }) {
             <span className="absolute left-12 top-3 flex h-9 items-center text-[13px] font-bold uppercase tracking-[0.08em] text-black/50">{project.tab}</span>
           </div>
           <div className="relative -mt-2 flex min-h-0 w-full flex-1 items-start overflow-hidden rounded-t-[28px] bg-gradient-to-b from-sheet-from via-sheet-via to-sheet-to shadow-[inset_0_2px_1px_rgba(255,255,255,0.35),0_-4px_16px_rgba(0,0,0,0.03)] max-md:rounded-b-[28px] md:items-center">
-            <div className="mx-auto w-full max-w-[1100px] px-8 py-12 md:max-h-full md:overflow-y-auto md:px-12">
-              <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-black/35">Project nº{i + 1}</p>
-              <div className="grid gap-8 md:grid-cols-[0.9fr_1.1fr]">
+            <div className="mx-auto w-full max-w-[1180px] px-6 py-10 md:max-h-full md:overflow-y-auto md:px-12 md:py-12">
+              <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-12">
                 <div>
-                  <h2 className="mb-4 max-w-md text-2xl font-bold leading-tight md:text-3xl">{project.title}</h2>
-                  <p className="max-w-md text-sm leading-relaxed text-black/60">{project.summary}</p>
+                  <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-black/35">Project nº{i + 1}</p>
+                  <h2 className="mb-3 max-w-md text-2xl font-bold leading-tight md:text-3xl">{project.title}</h2>
+                  <p className="max-w-md text-[15px] leading-snug text-black/55">{project.tagline}</p>
                   <div className="mt-6 flex flex-wrap gap-2">
                     <a href={project.href} target="_blank" rel="noopener noreferrer" className="whitespace-nowrap rounded-full bg-[#57A4F0] px-4 py-2 text-xs font-bold text-[#fff] shadow-sm transition-colors hover:bg-[#3E8FE4]">{project.cta} →</a>
                     <button type="button" onClick={() => onOpenProject(project.id)} className="whitespace-nowrap rounded-full bg-[#57A4F0] px-4 py-2 text-xs font-bold text-[#fff] shadow-sm transition-colors hover:bg-[#3E8FE4]">Open folder →</button>
                   </div>
                 </div>
-                <div className="transition-all duration-300 hover:-translate-y-1.5 [&:hover>.note-shadow]:shadow-[0_22px_48px_rgba(0,0,0,0.24)]">
-                  <div className="note-shadow rounded-[6px] shadow-[0_14px_30px_rgba(0,0,0,0.18)] transition-shadow duration-300">
-                    <div className="h-7 rounded-t-[6px] border border-b-0 border-[#d9b83a]/40 bg-gradient-to-b from-[#F4DA71] via-[#EACB4E] to-[#DFBA35]" />
-                    <div className="flex flex-col justify-between rounded-b-[6px] border border-t-0 border-white/60 bg-white/60 p-6 backdrop-blur-xl backdrop-saturate-150">
-                      <ul className="space-y-4">
+                <div className="relative order-first mx-auto w-full max-w-[calc((100dvh-22rem)*1.6)] max-md:max-w-none lg:order-none lg:mr-0 lg:pb-6 lg:pl-8">
+                  <Reveal><ProjectShot project={project} onOpen={() => onOpenProject(project.id)} /></Reveal>
+                  <Reveal delay={120} className="mt-4 lg:absolute lg:bottom-0 lg:left-0 lg:mt-0 lg:w-[240px]">
+                    <div className="rounded-[6px] shadow-[0_14px_30px_rgba(0,0,0,0.18)] lg:-rotate-2">
+                      <div className="h-5 rounded-t-[6px] border border-b-0 border-[#d9b83a]/40 bg-gradient-to-b from-[#F4DA71] via-[#EACB4E] to-[#DFBA35]" />
+                      <ul className="space-y-1.5 rounded-b-[6px] border border-t-0 border-white/60 bg-white/90 px-4 py-3 backdrop-blur-xl backdrop-saturate-150">
                         {project.notes.map((note) => (
-                          <li key={note.title}>
-                            <p className="text-[15px] font-bold leading-snug text-black/85">{note.title}</p>
-                            <p className="mt-0.5 text-sm leading-snug text-black/55 max-md:hidden">{note.detail}</p>
-                          </li>
+                          <li key={note.title} className="text-[13px] font-bold leading-snug text-black/80">{note.title}</li>
                         ))}
                       </ul>
                     </div>
-                  </div>
+                  </Reveal>
                 </div>
               </div>
             </div>
