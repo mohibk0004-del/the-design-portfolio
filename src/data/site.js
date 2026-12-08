@@ -30,6 +30,19 @@ import valanceReports from '../assets/valance/desktop-reports.jpg'
 import valanceUrdu from '../assets/valance/desktop-urdu.jpg'
 import valanceAndroid from '../assets/valance/android-app.jpg'
 import valanceAndroidMore from '../assets/valance/android-more.jpg'
+import rbxBkIcon from '../assets/roblox/bk-icon.jpg'
+import rbxBkCover from '../assets/roblox/bk-cover.jpg'
+import rbxBkVs from '../assets/roblox/bk-vs.jpg'
+import rbxBkRoster from '../assets/roblox/bk-roster.jpg'
+import rbxBkFight from '../assets/roblox/bk-fight.jpg'
+import rbxBkFinisher from '../assets/roblox/bk-finisher.jpg'
+import rbxBkSuper from '../assets/roblox/bk-super.jpg'
+import rbxRrCover from '../assets/roblox/rr-cover.jpg'
+import rbxRrRally from '../assets/roblox/rr-rally.jpg'
+import rbxBobaCover from '../assets/roblox/boba-cover.jpg'
+import rbxBobaEgg from '../assets/roblox/boba-egg.jpg'
+import rbxYsStudio from '../assets/roblox/ys-studio.jpg'
+import rbxYsHallway from '../assets/roblox/ys-hallway.jpg'
 
 export { zeroInMark, studioImg }
 
@@ -108,6 +121,38 @@ export const projects = [
       { title: 'Desktop, Android and web', detail: 'one Tauri app on Windows and Android, plus a scroll-film website' },
       { title: 'AI drafts, you approve', detail: 'the assistant never writes to the books on its own' },
       { title: 'Urdu and English, offline', detail: 'full right-to-left Urdu, and it syncs when the signal is back' },
+    ],
+  },
+  {
+    id: 'roblox',
+    folder: 'Roblox games',
+    tab: 'Roblox',
+    logo: rbxBkIcon,
+    title: 'Roblox games, led by Brainrot Kombat, a 2.5D fighter.',
+    tagline: '13 Italian Brainrot fighters, combos, supers and a finisher for each.',
+    window: 'roblox.com/games/80892926696290',
+    summary: 'Brainrot Kombat is a 2.5D fighting game on Roblox: 13 fighters with frame data, combos, supers and a cinematic BRAINROTALITY finisher each, a CPU that has to see your attack before it blocks, ranked and casual matchmaking, parties, a season pass and a fair shop with no gambling. Alongside it: Ragdoll Rush, a game-show ragdoll race on procedurally generated courses; Boba Legends, a boba-shop tycoon with pets; and The Yellow Sign, a co-op horror game in development.',
+    href: 'https://www.roblox.com/games/80892926696290/Brainrot-Kombat',
+    cta: 'Play Brainrot Kombat',
+    images: [
+      { src: rbxBkCover, alt: 'Brainrot Kombat cover art with Tung Tung Tung Sahur' },
+      { src: rbxBkVs, alt: 'Brainrot Kombat versus screen, Tung Tung Tung Sahur against Chimpanzini Bananini' },
+      { src: rbxBkRoster, alt: 'Brainrot Kombat fighter select screen' },
+      { src: rbxBkFight, alt: 'Brainrot Kombat fight in the dojo arena' },
+      { src: rbxBkFinisher, alt: 'Brainrot Kombat BRAINROTALITY finisher' },
+      { src: rbxBkSuper, alt: 'Brainrot Kombat super move, Sahur Alarm' },
+      { src: rbxRrCover, alt: 'Ragdoll Rush cover art with host Uncle Static' },
+      { src: rbxRrRally, alt: 'Ragdoll Rush stunt rally round' },
+      { src: rbxBobaCover, alt: 'Boba Legends giant boba thumbnail' },
+      { src: rbxBobaEgg, alt: 'Boba Legends golden egg pet thumbnail' },
+      { src: rbxYsStudio, alt: 'The Yellow Sign, first-person view of the painter’s studio' },
+      { src: rbxYsHallway, alt: 'The Yellow Sign, dark hallway lit by a lantern' },
+    ],
+    stack: ['Luau', 'Roblox Studio', 'Rojo', 'Blender'],
+    notes: [
+      { title: 'Brainrot Kombat, live', detail: '13 fighters, ranked, parties and a season pass' },
+      { title: 'Ragdoll Rush', detail: 'active ragdolls racing courses built fresh every round' },
+      { title: 'Two more in the works', detail: 'Boba Legends, a tycoon, and The Yellow Sign, co-op horror' },
     ],
   },
   {

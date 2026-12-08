@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import Window from './Window'
+import { Fit } from './Sections'
 
 // One or two images sit side by side; more become a gallery with thumbnails.
 function Gallery({ images }) {
@@ -11,17 +12,16 @@ function Gallery({ images }) {
     <div className="bg-media p-5">
       <div className="relative aspect-[3/2] overflow-hidden rounded-lg bg-black/5 shadow-[0_8px_24px_rgba(0,0,0,0.12)]">
         <AnimatePresence initial={false}>
-          <motion.img
+          <motion.div
             key={image.src}
-            src={image.src}
-            alt={image.alt}
-            draggable="false"
             initial={{ opacity: 0, scale: reduce ? 1 : 1.01 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
-            className="absolute inset-0 h-full w-full object-cover object-top"
-          />
+            className="absolute inset-0"
+          >
+            <Fit src={image.src} alt={image.alt} />
+          </motion.div>
         </AnimatePresence>
       </div>
       <div className="mt-3 flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Screenshots">
@@ -53,7 +53,7 @@ export default function ProjectWindow({ project, onClose }) {
           ) : (
             <div className="flex gap-3 bg-media p-5">
               {project.images.map((image) => (
-                <img key={image.src} src={image.src} alt={image.alt} className="max-h-[340px] min-w-0 flex-1 rounded-lg object-cover object-top shadow-[0_8px_24px_rgba(0,0,0,0.12)]" />
+                <img key={image.src} src={image.src} alt={image.alt} className="max-h-[340px] min-w-0 flex-1 rounded-lg object-contain shadow-[0_8px_24px_rgba(0,0,0,0.12)]" />
               ))}
             </div>
           )}

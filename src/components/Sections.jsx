@@ -122,20 +122,30 @@ function ProjectShot({ project, onOpen }) {
       </div>
       <button type="button" onClick={onOpen} aria-label={`Open the ${project.folder} folder`} className="relative block aspect-[16/10] w-full cursor-pointer overflow-hidden bg-media">
         <AnimatePresence initial={false}>
-          <motion.img
+          <motion.div
             key={image.src}
-            src={image.src}
-            alt={image.alt}
-            draggable="false"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.6, ease: 'easeInOut' }}
-            className="absolute inset-0 h-full w-full object-cover object-top"
-          />
+            className="absolute inset-0"
+          >
+            <Fit src={image.src} alt={image.alt} />
+          </motion.div>
         </AnimatePresence>
       </button>
     </div>
+  )
+}
+
+// The whole screenshot, never cropped: it sits in the frame at its own shape,
+// and a soft, blown-up copy of it fills whatever room is left around it.
+export function Fit({ src, alt }) {
+  return (
+    <>
+      <img src={src} alt="" aria-hidden="true" draggable="false" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-2xl saturate-150" />
+      <img src={src} alt={alt} draggable="false" className="absolute inset-0 h-full w-full object-contain drop-shadow-[0_6px_18px_rgba(0,0,0,0.18)]" />
+    </>
   )
 }
 
