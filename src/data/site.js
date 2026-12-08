@@ -20,6 +20,16 @@ import freshNetwork from '../assets/fresh-optimizer/network.jpg'
 import freshPc from '../assets/fresh-optimizer/pc.jpg'
 import freshTweaks from '../assets/fresh-optimizer/tweaks.jpg'
 import freshThemes from '../assets/fresh-optimizer/themes.jpg'
+import valanceLogo from '../assets/valance/logo.svg'
+import valanceHero from '../assets/valance/site-hero.jpg'
+import valanceDaybook from '../assets/valance/site-daybook.jpg'
+import valanceStock from '../assets/valance/site-stock.jpg'
+import valanceDark from '../assets/valance/site-dark.jpg'
+import valanceDesk from '../assets/valance/desktop-daybook.jpg'
+import valanceReports from '../assets/valance/desktop-reports.jpg'
+import valanceUrdu from '../assets/valance/desktop-urdu.jpg'
+import valanceAndroid from '../assets/valance/android-app.jpg'
+import valanceAndroidMore from '../assets/valance/android-more.jpg'
 
 export { zeroInMark, studioImg }
 
@@ -69,6 +79,35 @@ export const projects = [
       { title: 'Notes in, practice out', detail: 'paste notes, upload a PDF, or just name a topic' },
       { title: 'Built on Gemini', detail: 'generation runs through the Gemini API' },
       { title: 'Live at mohib.wiki', detail: 'Next.js and TypeScript, data in PostgreSQL' },
+    ],
+  },
+  {
+    id: 'valance',
+    folder: 'Valance',
+    tab: 'Valance',
+    logo: valanceLogo,
+    title: 'Shop books for Pakistani shopkeepers, on desktop, Android and the web.',
+    tagline: 'Say what happened in Urdu or English. Zora writes it down.',
+    window: 'valance-delta.vercel.app',
+    summary: 'Valance replaces the paper khata: sales, udhaar, stock, reminders and reports in one app for Windows and Android, with an AI assistant that drafts entries from plain Urdu or English for the owner to approve. It works offline and keeps proper double-entry books underneath. The website tells the story as a scroll film with Zora, the mascot.',
+    href: 'https://valance-delta.vercel.app',
+    cta: 'Open the website',
+    images: [
+      { src: valanceHero, alt: 'Valance website hero with Zora sitting on a stack of books' },
+      { src: valanceDaybook, alt: 'Valance website scene with the day book on a laptop and phone' },
+      { src: valanceStock, alt: 'Valance website stock scene with three phones and clay boxes' },
+      { src: valanceDark, alt: 'Valance website offline scene in dark mode, in Urdu' },
+      { src: valanceDesk, alt: 'Valance desktop app day book' },
+      { src: valanceReports, alt: 'Valance desktop app profit and loss report' },
+      { src: valanceUrdu, alt: 'Valance desktop app dashboard in Urdu, right to left' },
+      { src: valanceAndroid, alt: 'Valance Android app home, day book and products' },
+      { src: valanceAndroidMore, alt: 'Valance Android app customers, assistant and reports' },
+    ],
+    stack: ['Tauri', 'Rust', 'React', 'TypeScript', 'PostgreSQL', 'Android'],
+    notes: [
+      { title: 'Desktop, Android and web', detail: 'one Tauri app on Windows and Android, plus a scroll-film website' },
+      { title: 'AI drafts, you approve', detail: 'the assistant never writes to the books on its own' },
+      { title: 'Urdu and English, offline', detail: 'full right-to-left Urdu, and it syncs when the signal is back' },
     ],
   },
   {
