@@ -31,18 +31,21 @@ import valanceUrdu from '../assets/valance/desktop-urdu.jpg'
 import valanceAndroid from '../assets/valance/android-app.jpg'
 import valanceAndroidMore from '../assets/valance/android-more.jpg'
 import rbxBkIcon from '../assets/roblox/bk-icon.jpg'
-import rbxBkCover from '../assets/roblox/bk-cover.jpg'
+import rbxBkDojo from '../assets/roblox/bk-dojo.jpg'
+import rbxBkCombo from '../assets/roblox/bk-combo.jpg'
+import rbxBkSelect from '../assets/roblox/bk-select.jpg'
 import rbxBkVs from '../assets/roblox/bk-vs.jpg'
-import rbxBkRoster from '../assets/roblox/bk-roster.jpg'
-import rbxBkFight from '../assets/roblox/bk-fight.jpg'
-import rbxBkFinisher from '../assets/roblox/bk-finisher.jpg'
 import rbxBkSuper from '../assets/roblox/bk-super.jpg'
-import rbxRrCover from '../assets/roblox/rr-cover.jpg'
+import rbxBkFinisher from '../assets/roblox/bk-finisher.jpg'
+import rbxBkBrainrotality from '../assets/roblox/bk-brainrotality.jpg'
+import rbxBkTimestop from '../assets/roblox/bk-timestop.jpg'
+import rbxRrObstacles from '../assets/roblox/rr-obstacles.jpg'
 import rbxRrRally from '../assets/roblox/rr-rally.jpg'
-import rbxBobaCover from '../assets/roblox/boba-cover.jpg'
-import rbxBobaEgg from '../assets/roblox/boba-egg.jpg'
+import rbxBobaGiant from '../assets/roblox/boba-giant.jpg'
+import rbxBobaPets from '../assets/roblox/boba-pets.jpg'
 import rbxYsStudio from '../assets/roblox/ys-studio.jpg'
 import rbxYsHallway from '../assets/roblox/ys-hallway.jpg'
+import rbxYsPage from '../assets/roblox/ys-page.jpg'
 
 export { zeroInMark, studioImg }
 
@@ -135,18 +138,21 @@ export const projects = [
     href: 'https://www.roblox.com/games/80892926696290/Brainrot-Kombat',
     cta: 'Play Brainrot Kombat',
     images: [
-      { src: rbxBkCover, alt: 'Brainrot Kombat cover art with Tung Tung Tung Sahur' },
+      { src: rbxBkDojo, alt: 'Brainrot Kombat fight in the dojo arena' },
+      { src: rbxBkCombo, alt: 'Brainrot Kombat combo on the theatre stage' },
+      { src: rbxBkSelect, alt: 'Brainrot Kombat fighter select with a live 3D preview' },
       { src: rbxBkVs, alt: 'Brainrot Kombat versus screen, Tung Tung Tung Sahur against Chimpanzini Bananini' },
-      { src: rbxBkRoster, alt: 'Brainrot Kombat fighter select screen' },
-      { src: rbxBkFight, alt: 'Brainrot Kombat fight in the dojo arena' },
-      { src: rbxBkFinisher, alt: 'Brainrot Kombat BRAINROTALITY finisher' },
       { src: rbxBkSuper, alt: 'Brainrot Kombat super move, Sahur Alarm' },
-      { src: rbxRrCover, alt: 'Ragdoll Rush cover art with host Uncle Static' },
-      { src: rbxRrRally, alt: 'Ragdoll Rush stunt rally round' },
-      { src: rbxBobaCover, alt: 'Boba Legends giant boba thumbnail' },
-      { src: rbxBobaEgg, alt: 'Boba Legends golden egg pet thumbnail' },
+      { src: rbxBkTimestop, alt: 'Brainrot Kombat super move, Lirili Time Stop' },
+      { src: rbxBkFinisher, alt: 'Brainrot Kombat finisher on the theatre stage' },
+      { src: rbxBkBrainrotality, alt: 'Brainrot Kombat BRAINROTALITY result screen' },
+      { src: rbxRrObstacles, alt: 'Ragdoll Rush key art, ragdolls tumbling through an obstacle course' },
+      { src: rbxRrRally, alt: 'Ragdoll Rush key art, the stunt rally round' },
+      { src: rbxBobaGiant, alt: 'Boba Legends key art, the giant boba' },
+      { src: rbxBobaPets, alt: 'Boba Legends key art, pets that work for you' },
       { src: rbxYsStudio, alt: 'The Yellow Sign, first-person view of the painter’s studio' },
       { src: rbxYsHallway, alt: 'The Yellow Sign, dark hallway lit by a lantern' },
+      { src: rbxYsPage, alt: 'The Yellow Sign, reading a torn page in the dark' },
     ],
     stack: ['Luau', 'Roblox Studio', 'Rojo', 'Blender'],
     notes: [
